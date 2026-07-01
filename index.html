@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Typing Master — practice on the page</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <img class="brand-avatar" src="adtiya.jpeg" alt="Your profile photo">
+      <h1>Typing Master</h1>
+    </div>
+
+    <div class="controls">
+      <div class="control-group" role="group" aria-label="Practice mode">
+        <button class="mode-btn active" data-mode="words">Words</button>
+        <button class="mode-btn" data-mode="quotes">Lines</button>
+      </div>
+      <div class="control-group" id="timeGroup" role="group" aria-label="Duration">
+        <button class="time-btn" data-time="15">15s</button>
+        <button class="time-btn active" data-time="30">30s</button>
+        <button class="time-btn" data-time="60">60s</button>
+        <button class="time-btn" data-time="120">120s</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="ribbon" aria-hidden="true">
+    <div class="ribbon-track">
+      <div class="ribbon-fill" id="ribbonFill"></div>
+      <div class="ribbon-marker" id="ribbonMarker"></div>
+    </div>
+  </div>
+
+  <main class="paper-card" id="paperCard">
+    <div class="paper-pin" aria-hidden="true"></div>
+    <div class="text-display" id="textDisplay"></div>
+    <input
+      type="text"
+      id="hiddenInput"
+      class="hidden-input"
+      autocomplete="off"
+      autocapitalize="off"
+      autocorrect="off"
+      spellcheck="false"
+      aria-label="Typing input — start typing to begin the test"
+    />
+    <div class="overlay-hint" id="focusHint">Click the page and start typing</div>
+  </main>
+
+  <section class="stats-bar" aria-label="Live statistics">
+    <div class="stat">
+      <span class="stat-value" id="statWpm">0</span>
+      <span class="stat-label">wpm</span>
+    </div>
+    <div class="stat">
+      <span class="stat-value" id="statAcc">100%</span>
+      <span class="stat-label">accuracy</span>
+    </div>
+    <div class="stat">
+      <span class="stat-value" id="statTime">30</span>
+      <span class="stat-label">seconds left</span>
+    </div>
+    <div class="stat">
+      <span class="stat-value" id="statErr">0</span>
+      <span class="stat-label">errors</span>
+    </div>
+    <button id="restartBtn" class="restart-btn" title="Restart (Tab)">⟳ Restart <kbd>Tab</kbd></button>
+  </section>
+
+  <footer class="footer">
+    <span class="best-score">
+      <img class="footer-avatar" src="profile.png" alt="">
+      Personal best: <strong id="bestWpm">0</strong> wpm
+    </span>
+    <div class="history" id="historyDots" aria-label="Recent runs"></div>
+  </footer>
+
+</div>
+
+<div class="modal-backdrop" id="resultModal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <p class="modal-eyebrow">Page typed</p>
+    <h2 id="modalTitle">Test complete</h2>
+    <div class="modal-stats">
+      <div class="modal-stat"><span id="modalWpm">0</span><label>wpm</label></div>
+      <div class="modal-stat"><span id="modalAcc">0%</span><label>accuracy</label></div>
+      <div class="modal-stat"><span id="modalTimeVal">0s</span><label>time</label></div>
+      <div class="modal-stat"><span id="modalErr">0</span><label>errors</label></div>
+    </div>
+    <p class="badge" id="modalBadge"></p>
+    <button id="modalRestart" class="restart-btn primary">Roll in a new page</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
